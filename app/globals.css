@@ -1,0 +1,114 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-instrument: "Instrument Serif", serif;
+  --font-geist: "Geist", system-ui, -apple-system, sans-serif;
+  --font-geist-mono: "Geist Mono", ui-monospace, monospace;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-geist);
+  background: var(--paper, #f6f7f9);
+  color: #0a0e1a;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* Hide scrollbars but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom utility for the dashed orbit on connect screen */
+.orbit-dash {
+  border: 1.5px dashed #0047ff;
+  border-radius: 50%;
+  opacity: 0.4;
+}
+
+/* Phone-shell wrap for the desktop "device" view */
+.device-shell {
+  background: #fff;
+  border-radius: 44px;
+  box-shadow:
+    0 0 0 10px #0a0e1a,
+    0 30px 60px -20px rgba(10, 14, 26, 0.4),
+    0 8px 20px -8px rgba(0, 71, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Hide phone shell on actual mobile */
+@media (max-width: 480px) {
+  .device-shell {
+    border-radius: 0;
+    box-shadow: none;
+    width: 100% !important;
+    height: 100vh !important;
+    min-height: 100vh;
+  }
+  .device-shell .phone-notch {
+    display: none;
+  }
+  .device-shell .phone-status {
+    display: none;
+  }
+  .device-shell .phone-content {
+    padding-top: 0 !important;
+  }
+}
+
+/* Receipt perforation pattern */
+.perforation-top,
+.perforation-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-image: radial-gradient(
+    circle at 8px center,
+    transparent 4px,
+    #fff 4px
+  );
+  background-size: 16px 12px;
+  background-position: 0 center;
+  background-repeat: repeat-x;
+  z-index: 2;
+}
+.perforation-top {
+  top: -6px;
+}
+.perforation-bottom {
+  bottom: -6px;
+  transform: rotate(180deg);
+}
+
+/* Smooth page transitions */
+.page-fade {
+  animation: page-fade 0.35s ease-out;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
